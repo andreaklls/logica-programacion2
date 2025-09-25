@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<link rel = "stylesheet" href="Conversor.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&family=Pangolin&family=Parisienne&family=Wellfleet&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <title>Conversión de Temperatura</title>
+</head>
+<body>
+   
+  <h2>Conversor de Temperatura 🌡️</h2>
+  <label for="celsius">Ingresa la temperatura en °C:</label>
+  <input type="text" id="celsius">
+  <button onclick="convertirTemperatura()">Convertir</button>
+  
+
+  <div id="resultado"></div>
+
+  <script>
+    function convertirTemperatura() {
+      const input = document.getElementById("celsius").value;
+      const celsius = parseFloat(input);
+
+      if (isNaN(celsius)) {
+        alert("Por favor ingresa un número válido.");
+        document.getElementById("resultado").innerText = "";
+        return;
+      }
+
+      const fahrenheit = (celsius * 9/5) + 32;
+      const kelvin = celsius + 273.15;
+
+      const resultado = `
+        🌡️ Celsius: ${celsius}°C<br>
+        🔥 Fahrenheit: ${fahrenheit.toFixed(2)}°F<br>
+        ❄️ Kelvin: ${kelvin.toFixed(2)}K
+      `;
+      document.getElementById("resultado").innerHTML = resultado;
+      console.log(`Fahrenheit: ${fahrenheit}°F`);
+      console.log(`Kelvin: ${kelvin}K`);
+    }
+  </script>
+</body>
+</html>
